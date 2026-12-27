@@ -8,7 +8,7 @@
 - `plugins/files/<id>.zip`：插件包
 
 启动器中对应的地址：
-- list: `https://raw.githubusercontent.com/xiaofueng/fufu-plugins/main/plugins/list.json`
-- categories: `https://raw.githubusercontent.com/xiaofueng/fufu-plugins/main/plugins/categories.json`
+- list: `https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/list.json`
+- categories: `https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/categories.json`
 
 更新插件包后请重新运行生成脚本（会刷新 `file_hash` / `lua_hash` / `size_bytes`）。
