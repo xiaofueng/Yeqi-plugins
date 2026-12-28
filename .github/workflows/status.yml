@@ -1,0 +1,35 @@
+name: Update service status data
+
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/scripts/update_status.py"
+      - ".github/workflows/status.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check endpoints and regenerate status JSON
+        run: python3 -I .github/scripts/update_status.py
+
+      - name: Commit status data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain status/api)" ]; then
+            echo "No status changes to commit."
+            exit 0
+          fi
+          git add status/api
+          git commit -m "Update service status data"
+          git push

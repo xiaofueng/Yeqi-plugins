@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "statistics": {
+    "counts": {
+      "up": 5,
+      "down": 2,
+      "paused": 0
+    }
+  },
+  "psp": {
+    "totalMonitors": 7,
+    "perPage": 30
+  },
+  "data": [
+    {
+      "monitorId": 1,
+      "name": "插件商城目录",
+      "statusClass": "success",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 100.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 100.0
+      }
+    },
+    {
+      "monitorId": 2,
+      "name": "主插件下载（YeqiPlugin.zip）",
+      "statusClass": "success",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 100.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 100.0
+      }
+    },
+    {
+      "monitorId": 3,
+      "name": "远程弹窗内容（dialog.json）",
+      "statusClass": "success",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 100.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 100.0
+      }
+    },
+    {
+      "monitorId": 4,
+      "name": "远程 UID 检查（unlock.json）",
+      "statusClass": "success",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 100.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 100.0
+      }
+    },
+    {
+      "monitorId": 5,
+      "name": "帮助文档（docs-config）",
+      "statusClass": "danger",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 0.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 0.0
+      },
+      "lastDowntime": {
+        "date": "2026-12-28 23:52:00"
+      }
+    },
+    {
+      "monitorId": 6,
+      "name": "官网",
+      "statusClass": "success",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 100.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 100.0
+      }
+    },
+    {
+      "monitorId": 7,
+      "name": "服务状态总览页",
+      "statusClass": "danger",
+      "dailyRatios": [
+        {
+          "date": "2026-12-28",
+          "ratio": 0.0
+        }
+      ],
+      "90dRatio": {
+        "ratio": 0.0
+      },
+      "lastDowntime": {
+        "date": "2026-12-28 23:52:00"
+      }
+    }
+  ]
+}

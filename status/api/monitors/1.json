@@ -1,0 +1,46 @@
+{
+  "status": "ok",
+  "timezone": "Asia/Shanghai",
+  "monitor": {
+    "name": "插件商城目录",
+    "statusClass": "success",
+    "type": "HTTP(s)",
+    "checkInterval": "1 hour",
+    "createdAt": "2026-12-28 00:00:00",
+    "url": "https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/list.json",
+    "regions": [
+      "_default"
+    ],
+    "dailyRatios": [
+      {
+        "date": "2026-12-28",
+        "ratio": 100.0
+      }
+    ],
+    "responseTimes": [
+      {
+        "datetime": "December 28, 2026, 23:52",
+        "value": 1488.4
+      }
+    ],
+    "responseTimeStats": {
+      "avg_response_time": 1488.4,
+      "min_response_time": 1488.4,
+      "max_response_time": 1488.4,
+      "total_requests": 1
+    },
+    "logs": [],
+    "1dRatio": {
+      "ratio": 100.0
+    },
+    "7dRatio": {
+      "ratio": 100.0
+    },
+    "30dRatio": {
+      "ratio": 100.0
+    },
+    "90dRatio": {
+      "ratio": 100.0
+    }
+  }
+}

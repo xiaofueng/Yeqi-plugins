@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>楪祈启动器 · YeqiLauncher</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1c1f23;
+    --muted: #5c6470;
+    --accent: #4f7cff;
+    --border: #e3e6eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --card: #1d2025;
+      --text: #eef1f5;
+      --muted: #9aa3af;
+      --accent: #7aa2ff;
+      --border: #2c3138;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { margin-bottom: 32px; }
+  h1 { font-size: 34px; margin: 0 0 8px; letter-spacing: .5px; }
+  .tagline { color: var(--muted); font-size: 15px; margin: 0; }
+  .badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  a.card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+  }
+  .card h2 { font-size: 17px; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .url { display: block; margin-top: 10px; font-size: 12px; color: var(--accent); word-break: break-all; }
+  h2.section { font-size: 19px; margin: 40px 0 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>楪祈启动器</h1>
+    <p class="tagline">YeqiLauncher · 原神启动器与插件平台（本地实验实例）</p>
+    <span class="badge">版本 1.7.3.7</span>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="https://github.com/xiaofueng/yeqi-launcher">
+      <h2>启动器仓库</h2>
+      <p>查看源码、提交 Issue 与 Pull Request。</p>
+      <span class="url">github.com/xiaofueng/yeqi-launcher</span>
+    </a>
+    <a class="card" href="./status/">
+      <h2>服务状态</h2>
+      <p>实时查看启动器依赖的各个在线服务是否可用。</p>
+      <span class="url">/Yeqi-plugins/status/</span>
+    </a>
+    <a class="card" href="https://github.com/xiaofueng/Yeqi-plugins">
+      <h2>插件商城仓库</h2>
+      <p>静态插件目录、插件包与远程内容（弹窗 / UID 检查）。</p>
+      <span class="url">github.com/xiaofueng/Yeqi-plugins</span>
+    </a>
+    <a class="card" href="https://github.com/xiaofueng/Yeqi-plugins/tree/main/help/zh-CN">
+      <h2>帮助文档</h2>
+      <p>启动器说明、服务状态说明与插件远程内容维护教程。</p>
+      <span class="url">Yeqi-plugins/help/zh-CN</span>
+    </a>
+  </div>
+
+  <h2 class="section">在线数据（全部由本仓库 GitHub Pages / GitHub Raw 提供）</h2>
+  <div class="links">
+    <a href="./plugins/dialog.json">远程弹窗内容 dialog.json</a>
+    <a href="./plugins/unlock.json">远程 UID 检查 unlock.json</a>
+    <a href="./plugins/list.json">插件商城目录 list.json</a>
+    <a href="./plugins/files/YeqiPlugin.zip">主插件包 YeqiPlugin.zip</a>
+    <a href="./help/docs-config.json">帮助文档目录 docs-config.json</a>
+    <a href="./status/api/monitors.json">可用性监控数据 monitors.json</a>
+  </div>
+
+  <h2 class="section">维护文档</h2>
+  <div class="links">
+    <a href="https://github.com/xiaofueng/Yeqi-plugins/blob/main/docs/%E6%8F%92%E4%BB%B6%E8%BF%9C%E7%A8%8B%E5%86%85%E5%AE%B9%E7%BB%B4%E6%8A%A4%E6%95%99%E7%A8%8B.md">插件远程内容维护教程</a>
+    <a href="https://github.com/xiaofueng/Yeqi-plugins/blob/main/docs/%E6%8F%92%E4%BB%B6%E8%BF%9C%E7%A8%8B%E5%86%85%E5%AE%B9%E9%80%9F%E6%9F%A5%E5%8D%A1.md">插件远程内容速查卡</a>
+    <a href="https://github.com/xiaofueng/Yeqi-plugins/blob/main/help/zh-CN/%E6%9C%8D%E5%8A%A1%E7%8A%B6%E6%80%81%E4%B8%8E%E8%87%AA%E5%BB%BA%E8%B5%84%E6%BA%90.md">服务状态与自建资源</a>
+  </div>
+
+  <footer>
+    本站点由 GitHub Pages 托管 · 静态内容，无后端服务器 · 所有数据从本仓库直接读取。
+  </footer>
+</main>
+</body>
+</html>

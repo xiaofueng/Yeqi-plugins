@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务状态总览 · 楪祈启动器</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1c1f23;
+    --muted: #5c6470;
+    --accent: #4f7cff;
+    --border: #e3e6eb;
+    --ok: #2ea043;
+    --bad: #da3633;
+    --idle: #8b949e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --card: #1d2025;
+      --text: #eef1f5;
+      --muted: #9aa3af;
+      --accent: #7aa2ff;
+      --border: #2c3138;
+      --ok: #3fb950;
+      --bad: #f85149;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 36px 20px 56px; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 26px; margin: 0; }
+  .summary { color: var(--muted); font-size: 14px; margin: 10px 0 22px; }
+  .summary strong { color: var(--text); }
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  button {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity: .55; cursor: default; }
+  #updated { color: var(--muted); font-size: 13px; }
+  .list { display: grid; gap: 10px; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    background: var(--idle);
+  }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
+  .dot.bad { background: var(--bad); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 20%, transparent); }
+  .meta { flex: 1 1 auto; min-width: 0; }
+  .name { font-weight: 600; font-size: 15px; }
+  .url {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .state { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .state.ok { color: var(--ok); }
+  .state.bad { color: var(--bad); }
+  .state.idle { color: var(--muted); }
+  .ms { color: var(--muted); font-size: 12px; width: 74px; text-align: right; white-space: nowrap; }
+  .open {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>服务状态总览</h1>
+      <div class="summary" id="summary">正在检查服务状态…</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button id="refresh">立即检查</button>
+    <span id="updated">尚未检查</span>
+  </div>
+  <div class="list" id="list"></div>
+  <footer>
+    <p>本页在浏览器中实时检测各公开端点的可用性，每 60 秒自动刷新一次。<br>
+    启动器「设置 → 可用性监控」里的 90 天历史数据来自 <code>status/api/monitors.json</code>，由本仓库的 GitHub Actions 每小时更新。</p>
+    <p><a href="../">返回官网</a> · <a href="https://github.com/xiaofueng/Yeqi-plugins">插件商城仓库</a> · <a href="https://github.com/xiaofueng/yeqi-launcher">启动器仓库</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  var BASE = "./";
+  var SERVICES = [
+    { name: "插件商城目录", url: "plugins/list.json" },
+    { name: "主插件下载（YeqiPlugin.zip）", url: "plugins/files/YeqiPlugin.zip", method: "HEAD" },
+    { name: "远程弹窗内容（dialog.json）", url: "plugins/dialog.json" },
+    { name: "远程 UID 检查（unlock.json）", url: "plugins/unlock.json" },
+    { name: "帮助文档（docs-config）", url: "help/docs-config.json" },
+    { name: "官网首页", url: "../" },
+    { name: "服务状态总览页", url: "./" }
+  ];
+
+  var list = document.getElementById("list");
+  var summary = document.getElementById("summary");
+  var updated = document.getElementById("updated");
+  var refreshBtn = document.getElementById("refresh");
+  var rows = [];
+  var busy = false;
+
+  SERVICES.forEach(function (svc) {
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML =
+      '<span class="dot"></span>' +
+      '<div class="meta"><div class="name"></div><div class="url"></div></div>' +
+      '<span class="state idle">等待检查</span>' +
+      '<span class="ms">--</span>' +
+      '<a class="open" target="_blank" rel="noopener">打开</a>';
+    row.querySelector(".name").textContent = svc.name;
+    row.querySelector(".url").textContent = new URL(svc.url, location.href).href;
+    row.querySelector(".open").href = new URL(svc.url, location.href).href;
+    list.appendChild(row);
+    rows.push({
+      svc: svc,
+      dot: row.querySelector(".dot"),
+      state: row.querySelector(".state"),
+      ms: row.querySelector(".ms")
+    });
+  });
+
+  function check(svc) {
+    var url = new URL(svc.url, location.href).href + (svc.url.indexOf("?") === -1 ? "?_=" + Date.now() : "&_=" + Date.now());
+    var started = performance.now();
+    var init = { method: svc.method || "GET", cache: "no-store" };
+    if (init.method === "GET") {
+      return fetch(url, init).then(function (res) {
+        var ms = Math.round(performance.now() - started);
+        return { ok: res.ok || (res.status >= 200 && res.status < 400), ms: ms };
+      }).catch(function () {
+        return { ok: false, ms: Math.round(performance.now() - started) };
+      });
+    }
+    return fetch(url, init).then(function (res) {
+      var ms = Math.round(performance.now() - started);
+      return { ok: res.ok || (res.status >= 200 && res.status < 400), ms: ms };
+    }).catch(function () {
+      return { ok: false, ms: Math.round(performance.now() - started) };
+    });
+  }
+
+  function runAll() {
+    if (busy) return;
+    busy = true;
+    refreshBtn.disabled = true;
+    updated.textContent = "正在检查…";
+    var okCount = 0;
+    var pending = rows.length;
+    rows.forEach(function (row) {
+      row.dot.className = "dot";
+      row.state.className = "state idle";
+      row.state.textContent = "检查中…";
+      row.ms.textContent = "--";
+      check(row.svc).then(function (result) {
+        row.dot.className = "dot " + (result.ok ? "ok" : "bad");
+        row.state.className = "state " + (result.ok ? "ok" : "bad");
+        row.state.textContent = result.ok ? "正常" : "不可用";
+        row.ms.textContent = result.ms + " ms";
+        if (result.ok) okCount++;
+        pending--;
+        if (pending === 0) {
+          summary.innerHTML = "共 " + rows.length + " 项服务：<strong>" + okCount + " 正常</strong> · <strong>" +
+            (rows.length - okCount) + " 异常</strong>";
+          var now = new Date();
+          updated.textContent = "上次检查 " + now.toLocaleTimeString("zh-CN", { hour12: false });
+          busy = false;
+          refreshBtn.disabled = false;
+        }
+      });
+    });
+  }
+
+  refreshBtn.addEventListener("click", runAll);
+  runAll();
+  setInterval(runAll, 60000);
+})();
+</script>
+</body>
+</html>
