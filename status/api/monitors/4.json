@@ -15,18 +15,22 @@
       {
         "date": "2026-12-28",
         "ratio": 100.0
+      },
+      {
+        "date": "2026-12-29",
+        "ratio": 100.0
       }
     ],
     "responseTimes": [
       {
-        "datetime": "December 28, 2026, 23:56",
-        "value": 868.9
+        "datetime": "December 29, 2026, 01:10",
+        "value": 51.6
       }
     ],
     "responseTimeStats": {
-      "avg_response_time": 868.9,
-      "min_response_time": 868.9,
-      "max_response_time": 868.9,
+      "avg_response_time": 51.6,
+      "min_response_time": 51.6,
+      "max_response_time": 51.6,
       "total_requests": 1
     },
     "logs": [],
