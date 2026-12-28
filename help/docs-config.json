@@ -6,26 +6,6 @@
         "title": "关于楪祈启动器",
         "file": "关于楪祈启动器.md",
         "author": "xiaofueng"
-      },
-      {
-        "title": "服务状态与自建资源",
-        "file": "服务状态与自建资源.md",
-        "author": "xiaofueng"
-      }
-    ]
-  },
-  {
-    "category": "插件与远程内容",
-    "items": [
-      {
-        "title": "插件远程内容维护教程（小白版）",
-        "file": "插件远程内容维护教程.md",
-        "author": "xiaofueng"
-      },
-      {
-        "title": "插件远程内容速查卡",
-        "file": "插件远程内容速查卡.md",
-        "author": "xiaofueng"
       }
     ]
   }
