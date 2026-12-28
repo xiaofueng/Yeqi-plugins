@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>楪祈启动器 1.7.3.7 更新公告</title><style>body{font-family:"Microsoft YaHei",system-ui,sans-serif;background:#0f1115;color:#eceff4;line-height:1.8;margin:0}article{max-width:840px;margin:0 auto;padding:32px 22px 60px}h1{font-size:28px;line-height:1.4;border-bottom:1px solid #343a46;padding-bottom:14px}h2{font-size:22px;margin-top:34px;color:#8fd3ff}li{margin:6px 0}a{color:#7cc8ff}code{background:#202631;padding:2px 6px;border-radius:4px}p{color:#d7dce5}strong{color:#fff}</style></head><body><article><h1>楪祈启动器 1.7.3.7 更新公告</h1>
+<p>维护者：Silent Orbit</p>
+<h2>本次更新</h2>
+<ul>
+<li>完善 DLSS5 v1.3 在 <strong>RTX 40 系</strong> 上的实验性兼容启动。</li>
+<li>RTX 30 / RTX 50 系继续使用资源包原有的自动 Profile 识别流程，未改启动逻辑。</li>
+<li>RTX 40 系会使用原版 v1.3 脚本已提供的显式参数 <code>-NrProfile rtx30</code>，自动应用 RTX 30 Profile，不再卡在 <code>No validated automatic profile for ...</code> / <code>GPU profile:</code> 等待输入。</li>
+<li>RTX 40 系为<strong>实验性兼容支持，不承诺稳定性</strong>；不会自动选择 RTX 50 Profile，也不会对未知显卡强制套用 30 Profile。</li>
+<li>不需要更换已下载的 DLSS5 v1.3 资源包。</li>
+<li>初始化脚本增加 30 秒超时；超时会结束子进程并显示明确错误，不会无限等待或循环重试。</li>
+</ul>
+<h2>安装说明</h2>
+<p>请先退出正在运行的楪祈启动器，再运行新的安装包覆盖安装。安装包版本号为 <strong>1.7.3.7</strong>。</p>
+<p>安装包未做 Authenticode 数字签名；更新器核对的是 <code>docs/Update.json</code> 中的 SHA-256，仅用于确认文件与清单一致。</p>
+<h2>下载</h2>
+<ul>
+<li>GitHub Release：https://github.com/xiaofueng/Yeqi-plugins/releases/latest</li>
+<li>更新说明：https://xiaofueng.github.io/Yeqi-plugins/docs/Update.html</li>
+<li>安装包 SHA-256：<code>100617b65105139714d67f5b370c38bcbfe610135452f9921eac77b11b3e2231</code></li>
+</ul>
+</article></body></html>
