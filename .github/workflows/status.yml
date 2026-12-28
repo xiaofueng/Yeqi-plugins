@@ -12,12 +12,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: status-update
+  cancel-in-progress: false
+
 jobs:
   update-status:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check endpoints and regenerate status JSON
         run: python3 -I .github/scripts/update_status.py
@@ -32,4 +38,5 @@ jobs:
           fi
           git add status/api
           git commit -m "Update service status data"
+          git pull --rebase --autostash origin main
           git push

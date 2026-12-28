@@ -7,7 +7,7 @@
     "type": "HTTP(s)",
     "checkInterval": "1 hour",
     "createdAt": "2026-12-28 00:00:00",
-    "url": "https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/files/YeqiPlugin.zip",
+    "url": "https://xiaofueng.github.io/Yeqi-plugins/plugins/files/YeqiPlugin.zip",
     "regions": [
       "_default"
     ],
@@ -25,13 +25,17 @@
       {
         "datetime": "December 29, 2026, 01:10",
         "value": 119.1
+      },
+      {
+        "datetime": "December 29, 2026, 02:19",
+        "value": 1475.3
       }
     ],
     "responseTimeStats": {
-      "avg_response_time": 119.1,
+      "avg_response_time": 797.2,
       "min_response_time": 119.1,
-      "max_response_time": 119.1,
-      "total_requests": 1
+      "max_response_time": 1475.3,
+      "total_requests": 2
     },
     "logs": [],
     "1dRatio": {
@@ -44,7 +48,9 @@
       "ratio": 100.0
     },
     "90dRatio": {
-      "ratio": 100.0
+      "ratio": 100.0,
+      "sampleDays": 2,
+      "windowDays": 90
     }
   }
 }

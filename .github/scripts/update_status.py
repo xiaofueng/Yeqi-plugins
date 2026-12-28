@@ -36,12 +36,12 @@ MONITORS = [
     {
         "id": 1,
         "name": "插件商城目录",
-        "url": "https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/list.json",
+        "url": "https://xiaofueng.github.io/Yeqi-plugins/plugins/list.json",
     },
     {
         "id": 2,
         "name": "主插件下载（YeqiPlugin.zip）",
-        "url": "https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/files/YeqiPlugin.zip",
+        "url": "https://xiaofueng.github.io/Yeqi-plugins/plugins/files/YeqiPlugin.zip",
     },
     {
         "id": 3,
@@ -78,11 +78,21 @@ MONTHS = [
 
 def check(url: str) -> tuple[bool, float]:
     """Return (ok, elapsed_ms). Only a 2xx/3xx response counts as up."""
-    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
     started = time.perf_counter()
-    try:
+
+    def probe(method: str) -> bool:
+        request = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=20) as response:
-            ok = 200 <= response.status < 400
+            return 200 <= response.status < 400
+
+    try:
+        try:
+            ok = probe("HEAD")
+        except urllib.error.HTTPError as exc:
+            if exc.code in (405, 501):
+                ok = probe("GET")
+            else:
+                ok = False
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
         ok = False
     elapsed = (time.perf_counter() - started) * 1000.0
@@ -157,12 +167,20 @@ def build_monitor_outputs(monitor: dict, days: dict, today: datetime) -> tuple[d
     else:
         status_class = "paused"
 
+    window_start = (today - timedelta(days=89)).strftime("%Y-%m-%d")
+    sample_days = sum(1 for entry in daily_ratios if entry["date"] >= window_start)
+    ratio_90 = {
+        "ratio": window_ratio(days, today, 90),
+        "sampleDays": sample_days,
+        "windowDays": 90,
+    }
+
     list_item = {
         "monitorId": monitor["id"],
         "name": monitor["name"],
         "statusClass": status_class,
         "dailyRatios": daily_ratios,
-        "90dRatio": {"ratio": window_ratio(days, today, 90)},
+        "90dRatio": ratio_90,
     }
     if last_downtime is not None:
         list_item["lastDowntime"] = {"date": last_downtime}
@@ -204,7 +222,7 @@ def build_monitor_outputs(monitor: dict, days: dict, today: datetime) -> tuple[d
             "1dRatio": {"ratio": window_ratio(days, today, 1)},
             "7dRatio": {"ratio": window_ratio(days, today, 7)},
             "30dRatio": {"ratio": window_ratio(days, today, 30)},
-            "90dRatio": {"ratio": window_ratio(days, today, 90)},
+            "90dRatio": ratio_90,
         },
     }
     return list_item, detail_doc
