@@ -7,6 +7,8 @@
 - `plugins/lua/<id>.lua`：一键安装脚本（`install.download_plugin("<id>")`）
 - `plugins/files/<id>.zip`：插件包
 - `unlocker/`：主插件（YeqiPlugin / YeqiLauncher.UnlockerIsland）源码，含剧情加速 / 自动剧情补丁，说明见 `unlocker/README.md`
+- [`docs/插件远程内容维护教程.md`](docs/插件远程内容维护教程.md)：插件联网内容（`plugins/dialog.json` / `plugins/unlock.json`）维护教程
+- [`docs/插件远程内容速查卡.md`](docs/插件远程内容速查卡.md)：一页版速查卡
 
 启动器中对应的地址：
 - list: `https://raw.githubusercontent.com/xiaofueng/Yeqi-plugins/main/plugins/list.json`
