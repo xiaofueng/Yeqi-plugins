@@ -2,8 +2,8 @@
   "status": "ok",
   "statistics": {
     "counts": {
-      "up": 5,
-      "down": 2,
+      "up": 7,
+      "down": 0,
       "paused": 0
     }
   },
@@ -71,18 +71,15 @@
     {
       "monitorId": 5,
       "name": "帮助文档（docs-config）",
-      "statusClass": "danger",
+      "statusClass": "success",
       "dailyRatios": [
         {
           "date": "2026-12-28",
-          "ratio": 0.0
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
-        "ratio": 0.0
-      },
-      "lastDowntime": {
-        "date": "2026-12-28 23:54:00"
+        "ratio": 100.0
       }
     },
     {
@@ -102,18 +99,15 @@
     {
       "monitorId": 7,
       "name": "服务状态总览页",
-      "statusClass": "danger",
+      "statusClass": "success",
       "dailyRatios": [
         {
           "date": "2026-12-28",
-          "ratio": 0.0
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
-        "ratio": 0.0
-      },
-      "lastDowntime": {
-        "date": "2026-12-28 23:54:00"
+        "ratio": 100.0
       }
     }
   ]

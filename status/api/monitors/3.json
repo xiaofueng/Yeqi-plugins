@@ -19,19 +19,15 @@
     ],
     "responseTimes": [
       {
-        "datetime": "December 28, 2026, 23:52",
-        "value": 1665.3
-      },
-      {
-        "datetime": "December 28, 2026, 23:54",
-        "value": 184.8
+        "datetime": "December 28, 2026, 23:56",
+        "value": 1837.8
       }
     ],
     "responseTimeStats": {
-      "avg_response_time": 925.0,
-      "min_response_time": 184.8,
-      "max_response_time": 1665.3,
-      "total_requests": 2
+      "avg_response_time": 1837.8,
+      "min_response_time": 1837.8,
+      "max_response_time": 1837.8,
+      "total_requests": 1
     },
     "logs": [],
     "1dRatio": {
