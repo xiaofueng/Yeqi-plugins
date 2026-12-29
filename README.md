@@ -10,7 +10,7 @@
 - `index.html`：官网首页（GitHub Pages 根页面）
 - `status/`：服务状态总览页与可用性监控数据（`status/api/monitors.json`、`status/api/monitors/<id>.json`、`status/api/history.json`）
 - `help/`：启动器「帮助文档」页面读取的目录（`help/docs-config.json`）与正文（`help/zh-CN/*.md`）
-- `docs/`：用户协议、隐私政策、更新清单/说明（`Update.json`、`Update.html`）、公告（`announcement.json`、`announcements/`）
+- `docs/`：用户协议、隐私政策、更新清单/说明（`Update.json`、`Update.html`）、公告（`announcement.json`、`announcements/`）、剧场目录镜像（`CutsceneNames.json`）
 - `easteregg/`：彩蛋页背景视频（`BgVideo.mp4`）与背景音乐（`BgMusic.wav`）
 
 
