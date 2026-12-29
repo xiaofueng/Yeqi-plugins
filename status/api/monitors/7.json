@@ -37,13 +37,17 @@
       {
         "datetime": "December 29, 2026, 09:10",
         "value": 168.7
+      },
+      {
+        "datetime": "December 29, 2026, 16:29",
+        "value": 87.7
       }
     ],
     "responseTimeStats": {
-      "avg_response_time": 495.3,
+      "avg_response_time": 413.8,
       "min_response_time": 61.8,
       "max_response_time": 1582.3,
-      "total_requests": 4
+      "total_requests": 5
     },
     "logs": [],
     "1dRatio": {
