@@ -8,6 +8,10 @@
 <li>RTX 40 系为<strong>实验性兼容支持，不承诺稳定性</strong>；不会自动选择 RTX 50 Profile，也不会对未知显卡强制套用 30 Profile。</li>
 <li>不需要更换已下载的 DLSS5 v1.3 资源包。</li>
 <li>初始化脚本增加 30 秒超时；超时会结束子进程并显示明确错误，不会无限等待或循环重试。</li>
+<li>信任证书体系改为 YeqiLauncher 自有 CA，ModTrust 改为安装自有根证书。</li>
+<li>MCP 服务名改为 <code>yeqi-launcher</code>，旧 <code>fufu-launcher</code> 配置会自动迁移。</li>
+<li>移除远程 Sentry DSN，遥测仅保存在本机；导出水印改为 YeqiLauncher。</li>
+<li>主插件版本提升至 <strong>1.7.3.17</strong>；剧场目录改为自有 Pages 镜像。</li>
 </ul>
 <h2>安装说明</h2>
 <p>请先退出正在运行的楪祈启动器，再运行新的安装包覆盖安装。安装包版本号为 <strong>1.7.3.7</strong>。</p>
@@ -16,6 +20,6 @@
 <ul>
 <li>GitHub Release：https://github.com/xiaofueng/Yeqi-plugins/releases/latest</li>
 <li>更新说明：https://xiaofueng.github.io/Yeqi-plugins/docs/Update.html</li>
-<li>安装包 SHA-256：<code>0a4a258a0882243dc829fe835d34fb25db59540c6140b61ec25ee5e6f1b3a9bd</code></li>
+<li>安装包 SHA-256：<code>812ab9b797f870ea2a0e5cfac372f9b3b9848df97596b3a982d46efd989dcdc2</code></li>
 </ul>
 </article></body></html>
