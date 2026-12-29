@@ -16,6 +16,7 @@
 <li>「安全认证」中的代码签名信任区会显示清单签名证书的主体、有效期和 SHA-256 指纹；修复插件页「安装签名」跳转和临时开发者认证开关暴露问题。</li>
 <li>安装包补齐 Launcher.dll、CaptureApp.exe、Launcher_2.exe、UpdateYeqiLauncher.exe 与主插件 DLL，并生成完整启动器哈希清单，修复全新安装缺组件和启动哈希校验报错。</li>
 <li>更新公告与安装包更新清单的备用地址改为独立 GitHub Raw 地址，不再与主地址相同。</li>
+<li>重新打包安装包：设置页「开发者许可认证」区块清理为「证书与签名」，移除已停用的开发者认证、临时许可、插件配置校验与信任同步项，保留证书信任/安装、插件签名校验与 SSL 证书校验，并将证书安装按钮改为两行布局避免截断。</li>
 </ul>
 <h2>安装说明</h2>
 <p>请先退出正在运行的楪祈启动器，再运行新的安装包覆盖安装。安装包版本号为 <strong>1.7.3.7</strong>。</p>
@@ -24,6 +25,6 @@
 <ul>
 <li>GitHub Release：https://github.com/xiaofueng/Yeqi-plugins/releases/latest</li>
 <li>更新说明：https://xiaofueng.github.io/Yeqi-plugins/docs/Update.html</li>
-<li>安装包 SHA-256：<code>aced92347387097480f73a2ff7ad9c4732f3b32476feb1891a1acba7be5ab93b</code></li>
+<li>安装包 SHA-256：<code>cb85ec8eb0da3c699b7131ccb90cca5f53042dd96835702262d6901ad93f8bbf</code></li>
 </ul>
 </article></body></html>
