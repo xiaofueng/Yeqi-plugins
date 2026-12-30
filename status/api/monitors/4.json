@@ -23,31 +23,23 @@
       {
         "date": "2026-12-30",
         "ratio": 100.0
+      },
+      {
+        "date": "2026-12-31",
+        "ratio": 100.0
       }
     ],
     "responseTimes": [
       {
-        "datetime": "December 30, 2026, 01:26",
-        "value": 173.1
-      },
-      {
-        "datetime": "December 30, 2026, 07:48",
-        "value": 196.9
-      },
-      {
-        "datetime": "December 30, 2026, 14:54",
-        "value": 181.5
-      },
-      {
-        "datetime": "December 30, 2026, 23:21",
-        "value": 53.6
+        "datetime": "December 31, 2026, 07:56",
+        "value": 96.5
       }
     ],
     "responseTimeStats": {
-      "avg_response_time": 151.3,
-      "min_response_time": 53.6,
-      "max_response_time": 196.9,
-      "total_requests": 4
+      "avg_response_time": 96.5,
+      "min_response_time": 96.5,
+      "max_response_time": 96.5,
+      "total_requests": 1
     },
     "logs": [],
     "1dRatio": {
@@ -61,7 +53,7 @@
     },
     "90dRatio": {
       "ratio": 100.0,
-      "sampleDays": 3,
+      "sampleDays": 4,
       "windowDays": 90
     }
   }

@@ -28,11 +28,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     },
@@ -52,11 +56,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     },
@@ -76,11 +84,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     },
@@ -100,11 +112,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     },
@@ -124,11 +140,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     },
@@ -148,11 +168,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     },
@@ -172,11 +196,15 @@
         {
           "date": "2026-12-30",
           "ratio": 100.0
+        },
+        {
+          "date": "2026-12-31",
+          "ratio": 100.0
         }
       ],
       "90dRatio": {
         "ratio": 100.0,
-        "sampleDays": 3,
+        "sampleDays": 4,
         "windowDays": 90
       }
     }
