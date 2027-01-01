@@ -37,13 +37,17 @@
       {
         "datetime": "January 1, 2027, 02:54",
         "value": 108.4
+      },
+      {
+        "datetime": "January 1, 2027, 08:50",
+        "value": 164.4
       }
     ],
     "responseTimeStats": {
-      "avg_response_time": 108.4,
+      "avg_response_time": 136.4,
       "min_response_time": 108.4,
-      "max_response_time": 108.4,
-      "total_requests": 1
+      "max_response_time": 164.4,
+      "total_requests": 2
     },
     "logs": [],
     "1dRatio": {
